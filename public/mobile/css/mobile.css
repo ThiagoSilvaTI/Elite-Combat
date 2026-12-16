@@ -1684,3 +1684,41 @@ body:has(#cartFloatingBtn) .back-top {
 .feedback-empty {
     grid-column: 1 / -1;
 }
+
+/* ELITE COMBAT — UI/UX PREMIUM + ANIMAÇÕES · Mobile (16/12/2026) */
+:root{--ec-accent:#0066ff;--ec-ice:#a8c8ff;--ec-border:rgba(77,148,255,.3);--ec-glow:rgba(0,102,255,.45)}
+html{scroll-behavior:smooth}::selection{background:var(--ec-accent);color:#fff}
+@keyframes ecPageIn{from{opacity:0}to{opacity:1}}
+body{animation:ecPageIn .5s ease both}
+.header{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.header-logo img{border-radius:8px}
+.nav-drawer a{transition:color .3s ease,padding-left .3s ease,background .3s ease}
+.nav-drawer a:hover,.nav-drawer a.active{color:var(--ec-ice);padding-left:8px}
+@keyframes ecHeroLine{from{opacity:0;transform:translateY(38px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ecFadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ecFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes ecBubble{0%{transform:translateY(0);opacity:0}14%{opacity:.8}100%{transform:translateY(-86vh) translateX(20px);opacity:0}}
+.hero{overflow:hidden;position:relative}
+.hero h1 .line-1,.hero h1 .line-2,.hero h1 .line-3{display:block;animation:ecHeroLine .9s cubic-bezier(.16,1,.3,1) both}
+.hero h1 .line-2{animation-delay:.24s}.hero h1 .line-3{animation-delay:.4s;text-shadow:0 0 30px var(--ec-glow)}
+.hero-sub{animation:ecFadeUp .75s ease both}
+.hero-content p{animation:ecFadeUp .8s ease .55s both}
+.hero-buttons{animation:ecFadeUp .8s ease .7s both}
+.hero-bg-shark{animation:ecFloat 6s ease-in-out infinite;filter:drop-shadow(0 0 30px var(--ec-glow))}
+.ec-bubble{position:absolute;bottom:-4vh;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(168,200,255,.22) 58%,transparent 72%);border:1px solid rgba(168,200,255,.35);pointer-events:none;z-index:1;animation:ecBubble linear infinite}
+.card,.gear-card,.shop-card,.about-card{position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s ease,border-color .3s ease}
+.card:active,.gear-card:active,.shop-card:active{transform:scale(.98)}
+.card::before,.gear-card::before,.shop-card::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 34%,rgba(255,255,255,.13) 50%,transparent 64%);transform:translateX(-130%);transition:transform .8s ease;pointer-events:none;z-index:2}
+.card:hover::before,.gear-card:hover::before,.shop-card:hover::before{transform:translateX(130%)}
+.btn,.btn-inscricao,.btn-submit{position:relative;overflow:hidden;transition:transform .28s ease,box-shadow .32s ease}
+.btn:active,.btn-inscricao:active,.btn-submit:active{transform:scale(.97)}
+@keyframes ecPulseCta{0%,100%{box-shadow:0 0 0 0 var(--ec-glow)}50%{box-shadow:0 0 0 11px transparent}}
+.btn-inscricao{animation:ecPulseCta 2.6s ease-in-out infinite}
+.ec-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.42);transform:scale(0);pointer-events:none;animation:ecRipple .65s ease-out forwards;z-index:3}
+@keyframes ecRipple{to{transform:scale(2.6);opacity:0}}
+input,select,textarea{transition:border-color .3s ease,box-shadow .3s ease}
+input:focus,select:focus,textarea:focus{border-color:#4d94ff!important;box-shadow:0 0 0 4px rgba(0,102,255,.18);outline:none}
+#ec-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ec-accent),var(--ec-ice));box-shadow:0 0 14px var(--ec-glow);z-index:4000;pointer-events:none}
+#ec-wa{position:fixed;left:16px;bottom:16px;z-index:3900;width:54px;height:54px;border-radius:50%;background:#128c4b;display:flex;align-items:center;justify-content:center;box-shadow:0 16px 40px rgba(0,0,0,.48);animation:ecPulseCta 2.8s ease-in-out infinite}
+#ec-wa svg{width:27px;height:27px;fill:#fff}#ec-wa span{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}.ec-bubble{display:none}}

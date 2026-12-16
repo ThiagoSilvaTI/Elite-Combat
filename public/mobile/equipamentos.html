@@ -575,5 +575,11 @@
 <!-- SCRIPTS: loja compartilhada + mobile -->
 <script src="../js/loja.js"></script>
 <script src="js/mobile.js"></script>
+<script>
+/* Fotos das roupas: usa as cópias locais em ../img/ em vez do link externo */
+(function(){var ecImgs={'1793312821926':'camisa-azul.png','1793316754930':'camisa-roxa.png','1793316887006':'short-kickboxing-azul.png','1793377301828':'short-muay-thai-azul.png','1793317121596':'short-kickboxing-roxo.png','1793317248098':'short-muay-thai-roxo.png'};
+function ecFixImgs(){document.querySelectorAll('img').forEach(function(im){Object.keys(ecImgs).forEach(function(id){if(im.src.indexOf(id)>-1)im.src='../img/'+ecImgs[id]})})}
+ecFixImgs();new MutationObserver(ecFixImgs).observe(document.body,{childList:true,subtree:true});})();
+</script>
 </body>
 </html>

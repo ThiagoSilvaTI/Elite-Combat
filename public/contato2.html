@@ -43,10 +43,10 @@
     <nav>
         <ul>
             <li><a href="index.html"><button class="btn-athlete" type="button"><span>Elite</span></button></a></li>
-            <li><a href="index2.html" class="active">Home</a></li>
+            <li><a href="index2.html">Home</a></li>
             <li><a href="fundamentos.html">Fundamentos</a></li>
             <li><a href="equipamentos2.html">Equipamentos</a></li>
-            <li><a href="contato2.html">Contato</a></li>
+            <li><a href="contato2.html" class="active">Contato</a></li>
         </ul>
     </nav>
     <div class="menu-toggle">
@@ -66,8 +66,8 @@
                 <p style="color: var(--gray); margin-bottom: 30px;">Venha nos fazer uma visita. Estamos localizados no centro de Bom Jardim, prontos para receber você.</p>
                 
                 <div style="background: var(--bg-card); padding: 30px; border-left: 4px solid var(--blue);">
-                    <p style="margin-bottom: 15px;"><strong>Endereço:</strong> Rua São Luís, Centro - Bom Jardim/MA</p>
-                    <p style="margin-bottom: 15px;"><strong>Mestre/Instrutor:</strong> Saymon Danilo</p>
+                    <p style="margin-bottom: 15px;"><strong>Endereço:</strong> Rua Nova Brasília - Bom Jardim/MA</p>
+                    <p style="margin-bottom: 15px;"><strong>Mestre/Instrutor:</strong> Danilo Saymon</p>
                 </div>
             </div>
 
@@ -106,5 +106,22 @@
     </footer>
 
     <script src="js2/main2.js"></script>
+<script>
+/* Elite Combat — UI/UX e animações */
+(function(){var d=document,w=window,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=location.pathname.indexOf('/mobile/')>-1;
+d.querySelectorAll('.footer-bottom p').forEach(function(e){e.textContent=e.textContent.replace('2023',new Date().getFullYear())});
+var bar=d.createElement('div');bar.id='ec-progress';d.body.appendChild(bar);
+var top=null;if(!mob){top=d.createElement('button');top.id='ec-top';top.type='button';top.setAttribute('aria-label','Voltar ao topo');top.textContent='↑';top.onclick=function(){w.scrollTo({top:0,behavior:rm?'auto':'smooth'})};d.body.appendChild(top)}
+function onScroll(){var h=d.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';if(top)top.classList.toggle('show',h.scrollTop>560)}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+if(!/equipamentos|inscricao/.test(location.pathname)){var wa=d.createElement('a');wa.id='ec-wa';wa.href='https://wa.me/559885201045';wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Falar com o mestre no WhatsApp');wa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg><span>Fale com o mestre</span>';d.body.appendChild(wa)}
+var hero=d.querySelector('.hero');
+if(hero&&!rm){for(var i=0;i<(innerWidth<768?8:18);i++){var b=d.createElement('span');b.className='ec-bubble';var s=4+Math.random()*14;b.style.width=b.style.height=s+'px';b.style.left=(Math.random()*98)+'%';b.style.animationDuration=(7+Math.random()*8)+'s';b.style.animationDelay=(-Math.random()*10)+'s';hero.appendChild(b)}
+if(!mob){var hint=d.createElement('button');hint.className='ec-scroll-hint';hint.type='button';hint.setAttribute('aria-label','Rolar para baixo');hint.onclick=function(){w.scrollTo({top:hero.offsetHeight,behavior:'smooth'})};hero.appendChild(hint)}}
+d.querySelectorAll('.classes-grid .class-card,.gear-grid .gear-card').forEach(function(c,i){c.style.transitionDelay=((i%4)*90)+'ms'});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){d.querySelectorAll('.class-card,.gear-card,.contact-card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateY('+(x*7)+'deg) rotateX('+(-y*7)+'deg) translateY(-6px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
+d.addEventListener('click',function(e){var btn=e.target.closest('.btn,.btn-inscricao,.btn-submit');if(!btn||rm)return;var r=btn.getBoundingClientRect(),rip=d.createElement('span');rip.className='ec-ripple';var size=Math.max(r.width,r.height);rip.style.width=rip.style.height=size+'px';rip.style.left=(e.clientX-r.left-size/2)+'px';rip.style.top=(e.clientY-r.top-size/2)+'px';btn.appendChild(rip);setTimeout(function(){rip.remove()},700)});
+})();
+</script>
 </body>
 </html>

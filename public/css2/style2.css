@@ -1255,3 +1255,75 @@ footer::before {
 .cart-modal-total strong { color: #FF1A40; }
 .cart-modal-form input,
 .cart-modal-form textarea { border-color: rgba(255, 26, 64, 0.3); }
+
+/* ELITE COMBAT — UI/UX PREMIUM + ANIMAÇÕES · Área do Atleta (16/12/2026) */
+:root{--ec-accent:#ff1a40;--ec-accent2:#ff4d6d;--ec-ice:#ff8fa3;--ec-border:rgba(255,77,109,.32);--ec-glow:rgba(255,26,64,.45)}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+::selection{background:var(--ec-accent);color:#fff}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#050000}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--ec-accent),#4d000d);border-radius:6px}
+:focus-visible{outline:3px solid var(--ec-ice);outline-offset:3px;border-radius:4px}
+img{max-width:100%}
+@keyframes ecPageIn{from{opacity:0}to{opacity:1}}
+body{animation:ecPageIn .55s ease both}
+header{transition:background .4s ease,padding .4s ease,box-shadow .4s ease}
+header.scrolled{background:rgba(5,0,0,.93)!important;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 18px 44px rgba(0,0,0,.55);border-bottom:1px solid var(--ec-border)}
+.logo-nav img{border-radius:10px;transition:transform .45s cubic-bezier(.16,1,.3,1),filter .45s ease}
+.logo-nav:hover img{transform:scale(1.07) rotate(-2deg);filter:drop-shadow(0 0 22px var(--ec-glow))}
+nav a{position:relative;transition:color .3s ease}
+nav a::after{content:'';position:absolute;left:0;bottom:-4px;height:2px;width:100%;background:linear-gradient(90deg,var(--ec-accent),var(--ec-ice));box-shadow:0 0 12px var(--ec-glow);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.16,1,.3,1)}
+nav a:hover::after,nav a.active::after{transform:scaleX(1);transform-origin:left}
+.btn-athlete{transition:transform .3s ease,box-shadow .3s ease}
+.btn-athlete:hover{transform:translateY(-2px);box-shadow:0 10px 28px var(--ec-glow)}
+@keyframes ecHeroLine{from{opacity:0;transform:translateY(46px) skewY(3deg);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ecFadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes ecShineText{0%{background-position:200% center}100%{background-position:-200% center}}
+@keyframes ecFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-18px) rotate(1.2deg)}}
+@keyframes ecGlowPulse{0%,100%{filter:drop-shadow(0 0 22px var(--ec-glow))}50%{filter:drop-shadow(0 0 52px var(--ec-glow))}}
+@keyframes ecBubble{0%{transform:translateY(0);opacity:0}12%{opacity:.8}100%{transform:translateY(-92vh) translateX(26px);opacity:0}}
+@keyframes ecScrollHint{0%,100%{transform:translateY(0);opacity:.9}50%{transform:translateY(10px);opacity:.45}}
+.hero{overflow:hidden}
+.hero h1 .line-1,.hero h1 .line-2,.hero h1 .line-3{display:block;animation:ecHeroLine .95s cubic-bezier(.16,1,.3,1) both}
+.hero h1 .line-1{background:linear-gradient(110deg,#fff 35%,var(--ec-ice) 50%,#fff 65%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ecHeroLine .95s cubic-bezier(.16,1,.3,1) .12s both,ecShineText 4.5s linear 1.2s infinite}
+.hero h1 .line-2{animation-delay:.28s}.hero h1 .line-3{animation-delay:.44s;text-shadow:0 0 34px var(--ec-glow)}
+.hero-subtitle{animation:ecFadeUp .8s ease .05s both}
+.hero-content p{animation:ecFadeUp .85s ease .62s both}
+.hero-buttons{animation:ecFadeUp .85s ease .78s both}
+.shark-attack{animation:sharkRise 2.5s var(--ease-dramatic) 1.2s both,ecFloat 6s ease-in-out 3.8s infinite;will-change:transform}
+.shark-attack img{animation:ecGlowPulse 4.2s ease-in-out infinite}
+.ec-bubble{position:absolute;bottom:-4vh;border-radius:50%;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.95),rgba(255,143,163,.22) 58%,transparent 72%);border:1px solid rgba(255,143,163,.35);pointer-events:none;z-index:1;animation:ecBubble linear infinite}
+.ec-scroll-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,143,163,.65);border-radius:16px;z-index:3;cursor:pointer;background:transparent;padding:0}
+.ec-scroll-hint::after{content:'';position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;border-radius:4px;background:var(--ec-ice);animation:ecScrollHint 1.8s ease-in-out infinite}
+.section-header{position:relative}
+.section-header::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:min(220px,42%);background:linear-gradient(90deg,var(--ec-accent),transparent);box-shadow:0 0 16px var(--ec-glow)}
+.reveal{transition:opacity .85s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)}
+.class-card,.gear-card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.16,1,.3,1),border-color .35s ease,box-shadow .45s ease;will-change:transform}
+.class-card::before,.gear-card::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.14) 48%,transparent 62%);transform:translateX(-130%);transition:transform .85s ease;pointer-events:none;z-index:2}
+.class-card:hover::before,.gear-card:hover::before{transform:translateX(130%)}
+.class-card:hover,.gear-card:hover{border-color:var(--ec-border);box-shadow:0 26px 58px rgba(0,0,0,.55),0 0 0 1px var(--ec-border),0 12px 42px var(--ec-glow)}
+.gear-img img{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.gear-card:hover .gear-img img{transform:scale(1.07)}
+.btn,.btn-outline{position:relative;overflow:hidden;transition:transform .3s ease,box-shadow .35s ease}
+.btn::after{content:'';position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-22deg);transition:left .65s ease;pointer-events:none}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 38px var(--ec-glow)}
+.btn:active{transform:translateY(0) scale(.985)}
+.ec-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.42);transform:scale(0);pointer-events:none;animation:ecRipple .65s ease-out forwards;z-index:3}
+@keyframes ecRipple{to{transform:scale(2.6);opacity:0}}
+input,select,textarea{transition:border-color .3s ease,box-shadow .3s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--ec-accent2)!important;box-shadow:0 0 0 4px rgba(255,26,64,.18);outline:none}
+.cart-floating{transition:transform .3s ease,box-shadow .3s ease}
+.cart-floating:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 18px 42px var(--ec-glow)}
+footer a{transition:color .3s ease,padding-left .3s ease}
+footer a:hover{color:var(--ec-ice);padding-left:5px}
+#ec-progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--ec-accent),var(--ec-ice));box-shadow:0 0 14px var(--ec-glow);z-index:4000;pointer-events:none}
+#ec-top{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:1px solid var(--ec-border);background:rgba(18,3,3,.93);color:#fff;font-size:20px;cursor:pointer;z-index:3900;opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .35s ease,transform .35s ease,box-shadow .3s ease}
+#ec-top.show{opacity:1;pointer-events:auto;transform:none}
+#ec-top:hover{box-shadow:0 14px 34px var(--ec-glow);transform:translateY(-3px)}
+@keyframes ecPulseCta{0%,100%{box-shadow:0 0 0 0 var(--ec-glow)}50%{box-shadow:0 0 0 12px transparent}}
+#ec-wa{position:fixed;left:22px;bottom:22px;z-index:3900;display:flex;align-items:center;gap:9px;background:#128c4b;color:#fff;text-decoration:none;font-weight:800;font-size:.86rem;padding:13px 18px;border-radius:999px;box-shadow:0 16px 40px rgba(0,0,0,.48);animation:ecPulseCta 2.8s ease-in-out infinite;transition:transform .3s ease}
+#ec-wa:hover{transform:translateY(-3px) scale(1.03)}
+#ec-wa svg{width:21px;height:21px;fill:#fff;flex:none}
+@media(max-width:768px){#ec-wa{padding:12px 14px}#ec-wa span{display:none}#ec-top{right:16px;bottom:16px}.ec-scroll-hint{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}.ec-bubble{display:none}.reveal{opacity:1!important;transform:none!important}}

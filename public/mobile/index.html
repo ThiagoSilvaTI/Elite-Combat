@@ -84,11 +84,11 @@
         <h4>Informações</h4>
         <div class="info-row">
             <div class="info-label">Endereço</div>
-            <div class="info-value">Rua São Luís, Centro — Bom Jardim/MA</div>
+            <div class="info-value">Rua Nova Brasília — Bom Jardim/MA</div>
         </div>
         <div class="info-row">
             <div class="info-label">Mestre</div>
-            <div class="info-value">Saymon Danilo</div>
+            <div class="info-value">Danilo Saymon</div>
         </div>
         <div class="info-row">
             <div class="info-label">Modalidade</div>
@@ -117,7 +117,7 @@
             <h4>Social</h4>
             <a href="https://www.instagram.com/elitecombat_/" target="_blank" rel="noopener">Instagram Academia</a>
             <a href="https://www.instagram.com/saymon_danilo/" target="_blank" rel="noopener">Instagram Mestre</a>
-            <a href="https://www.instagram.com/arkhamsystems.cod/" target="_blank" rel="noopener">Criador do Sit</a>
+            <a href="https://www.instagram.com/arkhamsystems.cod/" target="_blank" rel="noopener">Criador do Site</a>
         </div>
     </div>
     <div class="footer-bottom">
@@ -127,5 +127,18 @@
 
 <button class="back-top" id="backTop" aria-label="Voltar ao topo">↑</button>
 <script src="js/mobile.js"></script>
+<script>
+/* Elite Combat — UI/UX e animações */
+(function(){var d=document,w=window,rm=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=location.pathname.indexOf('/mobile/')>-1;
+d.querySelectorAll('.footer-bottom p').forEach(function(e){e.textContent=e.textContent.replace('2023',new Date().getFullYear())});
+var bar=d.createElement('div');bar.id='ec-progress';d.body.appendChild(bar);
+function onScroll(){var h=d.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%'}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+var wa=d.createElement('a');wa.id='ec-wa';wa.href='https://wa.me/559885201045';wa.target='_blank';wa.rel='noopener';wa.setAttribute('aria-label','Falar com o mestre no WhatsApp');wa.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2z"/></svg><span>Fale com o mestre</span>';d.body.appendChild(wa);
+var hero=d.querySelector('.hero');
+if(hero&&!rm){for(var i=0;i<8;i++){var b=d.createElement('span');b.className='ec-bubble';var s=4+Math.random()*12;b.style.width=b.style.height=s+'px';b.style.left=(Math.random()*96)+'%';b.style.animationDuration=(7+Math.random()*8)+'s';b.style.animationDelay=(-Math.random()*10)+'s';hero.appendChild(b)}}
+d.addEventListener('click',function(e){var btn=e.target.closest('.btn,.btn-inscricao,.btn-submit');if(!btn||rm)return;var r=btn.getBoundingClientRect(),rip=d.createElement('span');rip.className='ec-ripple';var size=Math.max(r.width,r.height);rip.style.width=rip.style.height=size+'px';rip.style.left=(e.clientX-r.left-size/2)+'px';rip.style.top=(e.clientY-r.top-size/2)+'px';btn.appendChild(rip);setTimeout(function(){rip.remove()},700)});
+})();
+</script>
 </body>
 </html>
